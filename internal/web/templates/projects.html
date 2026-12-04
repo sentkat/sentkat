@@ -1,0 +1,20 @@
+{{define "body"}}
+<div class="row" style="justify-content:space-between"><h1>{{t .Lang "projects.title"}}</h1><a class="btn" href="/{{.Lang}}/projects/new">{{t .Lang "projects.new"}}</a></div>
+{{if not .Projects}}<p class="note">{{t .Lang "projects.empty"}}</p>{{else}}
+<div class="scroll"><table>
+<thead><tr><th>{{t .Lang "col.alias"}}</th><th style="text-align:right">{{t .Lang "col.packages"}}</th><th>{{t .Lang "col.vulns"}}</th><th>{{t .Lang "col.last"}}</th><th style="text-align:right">{{t .Lang "col.people"}}</th></tr></thead>
+<tbody>{{range .Projects}}<tr>
+<td><a href="/{{$.Lang}}/projects/{{.ID}}"><b>{{.Alias}}</b></a></td>
+<td style="text-align:right">{{.Packages}}</td>
+<td><span class="row" style="gap:6px">
+{{if .Urgent}}<span class="chip c-crit">{{t $.Lang "sev.critical"}} {{.Urgent}}</span>{{end}}
+{{if .High}}<span class="chip c-high">{{t $.Lang "sev.high"}} {{.High}}</span>{{end}}
+{{if .Unrated}}<span class="chip c-un">{{t $.Lang "sev.unrated"}} {{.Unrated}}</span>{{end}}
+{{if .Lower}}<span class="chip c-low">{{t $.Lang "sev.lower"}} {{.Lower}}</span>{{end}}
+{{if .Held}}<span class="chip c-low">{{t $.Lang "sev.held"}} {{.Held}}</span>{{end}}
+{{if not (or .Urgent .High .Unrated .Lower .Held)}}<span class="muted">{{t $.Lang "none"}}</span>{{end}}
+</span></td>
+<td>{{if .LastUpload.Valid}}<span {{if .Stale}}style="color:var(--red)"{{end}}>{{date $.Lang .LastUpload.Time}}{{if .Stale}} · {{t $.Lang "stale"}}{{end}}</span>{{else}}<span class="muted">{{t $.Lang "no_upload"}}</span>{{end}}</td>
+<td style="text-align:right">{{.People}}</td>
+</tr>{{end}}</tbody></table></div>{{end}}
+{{end}}

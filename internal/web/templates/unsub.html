@@ -1,0 +1,9 @@
+{{define "body"}}
+<h1>{{t .Lang "unsub.page"}}</h1>
+<p class="sub">{{t .Lang "unsub.sub" .Email}}</p>
+<form method="post" action="/u/{{.CID}}/{{.Token}}" class="row">
+<button class="btn" name="action" value="unsub">{{t .Lang "unsub.stop"}}</button>
+<button class="btn ghost" name="action" value="block">{{t .Lang "unsub.block"}}</button>
+<button class="btn danger" name="action" value="report">{{t .Lang "unsub.report"}}</button>
+</form>
+{{end}}

@@ -1,0 +1,38 @@
+{{define "body"}}
+{{template "settingsTabs" .}}
+<p class="sub">{{t .Lang "users.sub"}}</p>
+{{if .Done}}<div class="note" style="max-width:720px;margin:0 0 16px">{{t .Lang (printf "users.done.%s" .Done)}}</div>{{end}}
+{{if .Error}}<div class="warn" style="max-width:720px;margin:0 0 16px">{{t .Lang .Error}}</div>{{end}}
+<div class="scroll"><table>
+<thead><tr><th>{{t .Lang "login.username"}}</th><th>{{t .Lang "user.email"}}</th><th>{{t .Lang "users.state"}}</th><th></th></tr></thead>
+<tbody>{{range .Users}}<tr>
+<td><b>{{.Username}}</b>{{if .Admin}} <span class="chip c-ok">{{t $.Lang "user.admin"}}</span>{{end}}{{if .Me}} <span class="chip c-low">{{t $.Lang "users.me"}}</span>{{end}}</td>
+<td>{{if .Email}}{{.Email}}{{else}}<span class="muted">{{t $.Lang "none"}}</span>{{end}}</td>
+<td>{{if .Locked}}<span class="chip c-crit">{{t $.Lang "users.locked"}}</span> {{end}}{{if .MustChange}}<span class="chip c-wait">{{t $.Lang "users.temp"}}</span>{{end}}</td>
+<td style="text-align:right">{{if not .Me}}
+<form method="post" action="/settings/users/{{.ID}}/password" class="row" style="justify-content:flex-end;gap:8px">
+<label class="muted" for="pw-{{.ID}}" style="font-weight:400">{{t $.Lang "users.temp_pw"}}</label>
+<input id="pw-{{.ID}}" name="password" type="password" required minlength="10" autocomplete="new-password" style="max-width:180px">
+<button class="btn ghost small">{{t $.Lang "users.reset"}}</button></form>
+<form method="post" action="/settings/users/{{.ID}}/delete" class="row" style="justify-content:flex-end;gap:8px;margin-top:8px">
+<input name="confirm" type="text" required placeholder="{{.Username}}" aria-label="{{t $.Lang "users.delete_confirm"}}" title="{{t $.Lang "users.delete_confirm"}}" autocomplete="off" style="max-width:180px">
+<button class="btn ghost small">{{t $.Lang "users.delete"}}</button></form>
+{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+
+<h2>{{t .Lang "users.add"}}</h2>
+<form method="post" action="/settings/users" class="card" style="max-width:640px;display:flex;flex-direction:column;gap:12px">
+<label for="username">{{t .Lang "login.username"}}</label>
+<input id="username" name="username" type="text" required autocapitalize="none" spellcheck="false" autocomplete="off">
+<p class="muted" style="margin:0">{{t .Lang "user.name_rule"}}</p>
+<label for="password">{{t .Lang "users.temp_pw"}}</label>
+<input id="password" name="password" type="password" required minlength="10" autocomplete="new-password">
+<p class="muted" style="margin:0">{{t .Lang "users.temp_d"}}</p>
+<label for="email">{{t .Lang "user.email"}}</label>
+<input id="email" name="email" type="email" autocomplete="off">
+<p class="muted" style="margin:0">{{t .Lang "user.email_d"}}</p>
+<label class="check"><input type="checkbox" name="admin"> {{t .Lang "users.make_admin"}}</label>
+<button class="btn" style="align-self:flex-start">{{t .Lang "users.add_go"}}</button>
+</form>
+<p class="muted">{{t .Lang "users.delete_d"}}</p>
+{{end}}

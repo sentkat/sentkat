@@ -1,0 +1,20 @@
+{{define "body"}}
+<p class="muted">{{.Alias}} · {{date .Lang .Created}}</p>
+<h1>{{t .Lang "alert.title"}}</h1>
+<div class="row" style="margin-bottom:16px"><button class="btn" type="button" id="copy">{{t .Lang "alert.copy"}}</button><span class="muted" id="copied" hidden>{{t .Lang "alert.copied"}}</span></div>
+<textarea id="copytext" hidden>{{.Copy}}</textarea>
+{{range .Lines}}
+<div class="vuln {{if .Urgent}}crit{{else if eq .Severity "high"}}high{{end}}">
+<div class="muted">{{.Label}} · {{.IDs}}</div>
+<div class="mono" style="font-weight:600"><span class="eco">{{.Eco}}</span>{{.Package}}</div>
+<div>{{t $.Lang "detail.now"}} {{.Version}} → {{if .Fix}}{{t $.Lang "detail.upgrade"}} <b>{{.Fix}}</b>{{else}}<b style="color:var(--red)">{{t $.Lang "detail.nofix"}}</b>{{end}}</div>
+{{if .Snippet}}<pre>{{.Snippet}}</pre>{{end}}
+<a class="muted" href="/a/{{$.Token}}/lib?eco={{.Eco | urlquery}}&name={{.Package | urlquery}}&ver={{.Version | urlquery}}">{{t $.Lang "alert.desc"}} →</a>
+</div>
+{{end}}
+<p class="note">{{t .Lang "alert.share"}}</p>
+<script nonce="{{.Nonce}}">
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('copytext').value;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('copied').hidden=false}).catch(function(){})});
+</script>
+{{end}}

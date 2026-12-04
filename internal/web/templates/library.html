@@ -1,0 +1,43 @@
+{{define "body"}}
+<a class="muted" href="{{.BackURL}}">← {{.Alias}}</a>
+{{with .Group}}
+<h1 class="mono" style="font-size:clamp(24px,3.4vw,34px);overflow-wrap:anywhere"><span class="eco">{{.Eco}}</span>{{.Package}}</h1>
+<p class="sub">{{if .Open}}{{t $.Lang "detail.now"}} {{.Version}} → {{if .Fix}}{{t $.Lang "detail.upgrade"}} <b style="color:var(--ink)">{{.Fix}}</b>{{else}}<b style="color:var(--red)">{{t $.Lang "detail.nofix"}}</b>{{end}}. {{t $.Lang "lib.sub" (len $.Vulns)}}{{else}}{{.Version}} · {{t $.Lang "lib.all_held"}}{{end}}</p>
+{{end}}
+
+{{if and .CanHold .OpenIDs}}
+<form method="post" action="/projects/{{.ID}}/hold" class="card row" style="align-items:flex-end">
+{{range .OpenIDs}}<input type="hidden" name="pv" value="{{.}}">{{end}}<input type="hidden" name="back" value="{{.Back}}">
+<div class="field" style="flex:1 1 280px"><label for="reason">{{t .Lang "lib.hold"}}</label><input id="reason" type="text" name="reason" maxlength="200" required placeholder="{{t .Lang "lib.hold_ph"}}"></div>
+<div class="field"><label for="days">{{t .Lang "lib.hold_for"}}</label><select id="days" name="days"><option value="30">{{t .Lang "detail.days30"}}</option><option value="90">{{t .Lang "detail.days90"}}</option></select></div>
+<button class="btn ghost">{{t .Lang "detail.hold"}}</button>
+<p class="muted" style="flex-basis:100%;margin:0">{{t .Lang "lib.hold_d"}}</p>
+</form>
+{{end}}
+{{if .HeldIDs}}
+<form method="post" action="/projects/{{.ID}}/unhold" class="note row" style="justify-content:space-between;margin-top:12px">
+{{range .HeldIDs}}<input type="hidden" name="pv" value="{{.}}">{{end}}<input type="hidden" name="back" value="{{.Back}}">
+<span>{{t .Lang "detail.held_until" .HeldReason (date .Lang .HeldUntil)}}</span>
+{{if .CanHold}}<button class="btn ghost small">{{t .Lang "detail.unhold"}}</button>{{end}}
+</form>
+{{end}}
+
+<h2>{{t .Lang "lib.vulns"}}</h2>
+<p class="muted">{{t .Lang "lib.source"}}</p>
+{{range .Vulns}}
+<article class="vuln {{if .Urgent}}crit{{else if eq .Severity "high"}}high{{end}}">
+<div class="row" style="gap:6px">
+{{if .Malicious}}<span class="chip c-crit">{{t $.Lang "sev.malicious"}}</span>{{else if .Urgent}}<span class="chip c-crit">{{t $.Lang "sev.critical"}}</span>{{else if eq .Severity "high"}}<span class="chip c-high">{{t $.Lang "sev.high"}}</span>{{else if eq .Severity "unknown"}}<span class="chip c-un">{{t $.Lang "sev.unrated"}}</span>{{else}}<span class="chip c-low">{{t $.Lang "sev.lower"}}</span>{{end}}
+{{if .KEV}}<span class="chip c-kev">KEV</span>{{end}}{{if .Held}}<span class="chip c-low">{{t $.Lang "sev.held"}}</span>{{end}}
+<span class="mono" style="font-weight:600">{{.ID}}</span>{{if .OtherIDs}}<span class="muted">{{range $i, $x := .OtherIDs}}{{if $i}}, {{end}}{{$x}}{{end}}</span>{{end}}
+</div>
+{{if .Summary}}<p style="font-weight:600;margin:10px 0 4px">{{.Summary}}</p>{{end}}
+<p class="muted" style="margin:0 0 8px">{{if .Fix}}{{t $.Lang "lib.fixed_in" .Fix}}{{else}}{{t $.Lang "detail.nofix"}}{{end}}</p>
+{{if .Details}}<div class="desc">{{markdown .Details}}</div>{{else if not .Summary}}<p class="muted">{{t $.Lang "lib.no_text"}}</p>{{end}}
+<div class="row" style="gap:6px 14px;margin-top:8px;font-size:14px">
+<span class="muted">{{t $.Lang "lib.refs"}}</span>{{range .Refs}}<a href="{{.URL}}" rel="noopener noreferrer" target="_blank">{{.Host}}</a>{{end}}
+<a href="{{.OSVURL}}" rel="noopener noreferrer" target="_blank">OSV</a>
+</div>
+</article>
+{{end}}
+{{end}}

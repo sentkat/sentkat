@@ -1,0 +1,25 @@
+{{define "body"}}
+{{template "settingsTabs" .}}
+<p class="sub">{{t .Lang "smail.sub"}}</p>
+<div class="card" style="max-width:720px;display:flex;flex-direction:column;gap:10px">
+<div><span class="muted">{{t .Lang "smail.mode"}}</span><br><b>{{t .Lang (printf "smail.mode.%s" .Mode)}}</b></div>
+<div><span class="muted">{{t .Lang "smail.from"}}</span><br><b class="mono">{{.From}}</b></div>
+{{if eq .Mode "log"}}<div class="warn">{{t .Lang "smail.off_how"}}</div>{{end}}
+</div>
+
+<h2>{{t .Lang "smail.test"}}</h2>
+{{if eq .Result "ok"}}<div class="note" style="max-width:720px;margin:0 0 16px">{{if eq .Mode "log"}}{{t .Lang "smail.ok_log"}}{{else}}{{t .Lang "smail.ok" .To}}{{end}}</div>{{end}}
+{{if eq .Result "fail"}}<div class="warn" style="max-width:720px;margin:0 0 16px">{{t .Lang "smail.fail"}}<br><span class="mono">{{.Err}}</span></div>{{end}}
+{{if eq .Result "bad"}}<div class="warn" style="max-width:720px;margin:0 0 16px">{{t .Lang "login.bad_email"}}</div>{{end}}
+<form method="post" action="/settings/mail/test" class="card" style="max-width:640px;display:flex;flex-direction:column;gap:12px">
+<label for="to">{{t .Lang "smail.to"}}</label>
+<input id="to" name="to" type="email" required value="{{.To}}" autocomplete="email">
+<button class="btn" style="align-self:flex-start">{{t .Lang "smail.send"}}</button>
+</form>
+
+<h2>{{t .Lang "smail.fails"}}</h2>
+{{if .Fails}}<div class="scroll"><table>
+<thead><tr><th>{{t .Lang "smail.when"}}</th><th>{{t .Lang "smail.kind"}}</th><th>{{t .Lang "smail.error"}}</th></tr></thead>
+<tbody>{{range .Fails}}<tr><td style="white-space:nowrap">{{datetime $.Lang $.TZ .At}}</td><td>{{.Kind}}</td><td class="mono" style="overflow-wrap:anywhere">{{.Error}}</td></tr>{{end}}</tbody>
+</table></div>{{else}}<p class="muted">{{t .Lang "smail.nofails"}}</p>{{end}}
+{{end}}

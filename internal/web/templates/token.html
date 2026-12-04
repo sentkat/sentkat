@@ -1,0 +1,22 @@
+{{define "body"}}
+<p class="muted">{{.Alias}}</p>
+<h1>{{t .Lang "token.title"}}</h1>
+<div class="warn" style="display:flex;flex-direction:column;gap:10px">
+<b>{{t .Lang "token.once"}}</b>
+<div class="row"><code class="mono" id="tok" style="background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 14px;flex:1 1 320px">{{.Raw}}</code>
+<button class="btn" type="button" id="copytok">{{t .Lang "token.copy"}}</button></div>
+<script nonce="{{.Nonce}}">document.getElementById('copytok').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('tok').textContent)})</script>
+<span>{{if .Days}}{{t .Lang "token.expires" (date .Lang .ExpiresAt)}}{{else}}{{t .Lang "token.never"}}{{end}}</span>
+<span>{{t .Lang "token.upOnly"}}</span>
+</div>
+<h2>CI</h2>
+<p class="muted">{{t .Lang "token.ci"}}</p>
+<pre>sentkat:
+  image: ghcr.io/sentkat/uploader:0.1.0
+  allow_failure: true
+  script:
+    - sentkat upload --server {{.BaseURL}} --token "$SENTKAT_TOKEN"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</pre>
+<a class="btn ghost" href="/{{.Lang}}/projects/{{.ID}}">{{t .Lang "token.back"}}</a>
+{{end}}

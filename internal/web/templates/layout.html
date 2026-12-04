@@ -1,0 +1,156 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sentkat</title>
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="alternate" hreflang="ko" href="/ko{{.Path}}">
+<link rel="alternate" hreflang="en" href="/en{{.Path}}">
+<style>
+:root{--bg:#fff;--ink:#111;--sub:#555;--line:#dcdcdc;--surf:#f3f3f3;--field:#8a8a8a;--fieldbg:#fff;--red:#e4002b;--redink:#a1001f;--redbg:#ffe1e6;--head:#111;--btn:#111;--btnink:#fff;--btnhover:#333;--focus:#e4002b;
+--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f2f2f2;--sub:#a8a8a8;--line:#2e2e2e;--surf:#1b1b1b;--field:#6a6a6a;--fieldbg:#161616;--redink:#ff9aab;--redbg:#3a0d16;--head:#000;--btn:#f2f2f2;--btnink:#0e0e0e;--btnhover:#d6d6d6;--focus:#ff2d4d;
+--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23f2f2f2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,'Apple SD Gothic Neo','Malgun Gothic','IBM Plex Sans KR',system-ui,sans-serif}
+header{background:var(--head);color:#fff;padding:14px max(5vw,16px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header .logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}
+header .logo img{width:26px;height:26px;border-radius:6px;box-shadow:0 0 0 1px #333}
+header a{color:#bdbdbd;text-decoration:none;font-size:15px}
+header a.on{color:#fff;font-weight:600;border-bottom:2px solid var(--red);padding-bottom:3px}
+header .right{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 12px;align-items:center;font-size:14px;color:#bdbdbd;min-width:0}
+header .right .who{overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:6px;color:#e6e6e6}
+header .right .who svg{width:16px;height:16px;flex:none}
+header .lang{display:inline-flex;border:1px solid #3a3a3a;border-radius:999px;overflow:hidden;font-size:13px;line-height:1}
+header .lang a,header .lang span{padding:6px 11px;color:#9a9a9a}
+header .lang span{background:#2b2b2b;color:#fff;font-weight:600}
+header .lang a:hover{color:#fff}
+header .out{border:1px solid #4a4a4a !important;border-radius:8px !important;padding:6px 12px !important;color:#e6e6e6 !important;font-size:13px !important;line-height:1}
+header .out:hover{background:#1f1f1f !important;color:#fff !important}
+header .sep{width:1px;height:18px;background:#333}
+main,main *{min-width:0}
+.vuln .mono{overflow-wrap:anywhere;word-break:break-all}
+header form{display:inline}
+header button{background:none;border:0;color:#bdbdbd;font:inherit;cursor:pointer;padding:0}
+main{padding:28px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:32px 0 12px}
+.sub{color:var(--sub);margin:0 0 24px;max-width:760px}
+/* 부품: 캔버스 'UI 부품' 판과 같은 크기·색 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid transparent;background:var(--btn);color:var(--btnink);font-weight:600;font-size:15px;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--btnhover)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--surf)}
+.btn.danger{background:var(--red);color:#fff}
+.btn:disabled,.btn.disabled{background:var(--surf);color:var(--sub);border-color:transparent;cursor:default}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+input[type=email],input[type=text],input[type=password],select{font-size:16px;font-family:inherit;padding:0 12px;border:1px solid var(--field);border-radius:8px;min-height:44px;background:var(--fieldbg);color:var(--ink);box-sizing:border-box}
+input[type=email]:focus,input[type=text]:focus,input[type=password]:focus,select:focus{border:2px solid var(--ink);padding:0 11px;outline:none}
+select:focus{padding-right:35px}
+input.error{border:2px solid var(--red);padding:0 11px}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:var(--chevron);background-repeat:no-repeat;background-position:right 12px center;background-size:14px}
+/* 드롭다운: 지원하는 브라우저에서는 열린 목록까지 캔버스 부품 모양으로 */
+@supports (appearance:base-select){
+select,::picker(select){appearance:base-select}
+select{background-image:none;padding-right:12px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+select:focus{padding-right:11px}
+select::picker-icon{content:"";width:14px;height:14px;background:var(--chevron) no-repeat center/14px;transition:rotate .15s}
+select:open::picker-icon{rotate:180deg}
+::picker(select){min-width:120px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;margin-top:4px}
+option{padding:10px 12px;border-radius:6px;font-size:15px}
+option:hover,option:focus-visible{background:var(--surf);outline:none}
+option:checked{font-weight:600}
+option::checkmark{display:none}
+}
+.field{display:flex;flex-direction:column;gap:6px}
+/* 체크박스: 캔버스 'UI 부품' 판 */
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1px solid var(--field);border-radius:6px;background:var(--fieldbg);display:inline-grid;place-content:center;cursor:pointer}
+input[type=checkbox]:checked{background:var(--btn);border-color:var(--btn)}
+input[type=checkbox]:checked::before{content:"";width:12px;height:12px;background:var(--btnink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%)}
+input[type=checkbox]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 24px}
+.tabs a{padding:10px 14px;text-decoration:none;color:var(--sub);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--red)}
+label{font-size:14px;font-weight:500}
+a.vuln.lib{display:block;color:inherit;text-decoration:none}
+a.vuln.lib:hover{border-color:var(--ink)}
+a.vuln.lib .more{margin-top:6px}
+.desc{overflow-wrap:anywhere;font-size:15px;line-height:1.6;background:var(--surf);border-radius:8px;padding:2px 14px;max-height:420px;overflow:auto}
+.desc h1,.desc h2,.desc h3,.desc h4,.desc h5,.desc h6{font-size:15px;margin:14px 0 4px}
+.desc p,.desc ul,.desc ol{margin:8px 0}.desc pre{font-size:13px;white-space:pre-wrap}.desc code{font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0 0}
+.pager .btn.small{min-width:36px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px}
+.note{background:var(--surf);border-radius:10px;padding:14px 16px;font-size:14px}
+.mailwarn{background:var(--redbg);color:var(--redink);padding:10px max(5vw,16px);font-size:14px;font-weight:600}
+.mailwarn a{color:inherit;margin-left:6px}
+.warn{background:var(--redbg);color:var(--redink);border-radius:10px;padding:14px 16px;font-size:14px}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.c-crit{background:var(--red);color:#fff}.c-high{background:var(--redbg);color:var(--redink)}.c-un{background:transparent;color:var(--ink);border:1px dashed var(--sub);padding:1px 7px}.c-low{background:var(--surf);color:var(--sub)}
+.c-kev,.c-ok{background:var(--btn);color:var(--btnink)}.c-wait{background:var(--bg);color:var(--redink);border:1px solid var(--red);padding:1px 7px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:500;color:var(--sub);text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.mono{font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.eco{display:inline-block;font:700 12px/1.5 -apple-system,'Apple SD Gothic Neo',system-ui,sans-serif;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px;white-space:nowrap} /* 생태계(npm·Maven·PyPI·Go) */
+pre{background:#111;color:#f2f2f2;border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,monospace}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--sub);font-size:14px}
+.vuln{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:16px;margin:0 0 12px}
+.vuln.crit{border-left-color:var(--red)}.vuln.high{border-left-color:#ff8fa3}
+a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="/{{.Lang}}/projects"><img src="/favicon.svg?v=3" alt="">sentkat</a>
+{{if .User}}
+<a href="/{{.Lang}}/projects" {{if eq .Path "/projects"}}class="on"{{end}}>{{t .Lang "nav.projects"}}</a>
+<a href="/{{.Lang}}/settings/people" {{if hasPrefix .Path "/settings"}}class="on"{{end}}>{{t .Lang "nav.settings"}}</a>
+<span class="right"><span class="lang" role="group" aria-label="Language">{{if eq .Lang "ko"}}<span aria-current="true">한국어</span><a href="/en{{.Path}}" hreflang="en" lang="en">English</a>{{else}}<a href="/ko{{.Path}}" hreflang="ko" lang="ko">한국어</a><span aria-current="true">English</span>{{end}}</span><span class="sep" aria-hidden="true"></span>
+<a class="who" href="/{{.Lang}}/settings/account" title="{{t .Lang "settings.account"}}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 14c.8-2.6 3-4 5.5-4s4.7 1.4 5.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{{.User.Username}}</a>
+<form method="post" action="/logout"><button class="out">{{t .Lang "nav.logout"}}</button></form></span>
+{{else}}
+<span class="right"><span class="lang" role="group" aria-label="Language">{{if eq .Lang "ko"}}<span aria-current="true">한국어</span><a href="/en/login" hreflang="en" lang="en">English</a>{{else}}<a href="/ko/login" hreflang="ko" lang="ko">한국어</a><span aria-current="true">English</span>{{end}}</span></span>
+{{end}}
+</header>
+{{if .User}}{{if .Mail.Warn}}<div class="mailwarn" role="status">{{if .Mail.Off}}{{t .Lang "mailwarn.off"}}{{else}}{{t .Lang "mailwarn.failed" .Mail.Failed}}{{end}}
+{{if .User.Admin}}<a href="/{{.Lang}}/settings/mail">{{t .Lang "mailwarn.check"}}</a>{{else}}{{t .Lang "mailwarn.tell"}}{{end}}</div>{{end}}{{end}}
+<main>{{template "body" .}}</main>
+</body>
+</html>{{end}}
+
+{{define "settingsTabs"}}<h1>{{t .Lang "nav.settings"}}</h1>
+<nav class="tabs"><a href="/{{.Lang}}/settings/people" {{if eq .Path "/settings/people"}}class="on"{{end}}>{{t .Lang "settings.people"}}</a><a href="/{{.Lang}}/settings/alerts" {{if eq .Path "/settings/alerts"}}class="on"{{end}}>{{t .Lang "settings.alerts"}}</a><a href="/{{.Lang}}/settings/account" {{if eq .Path "/settings/account"}}class="on"{{end}}>{{t .Lang "settings.account"}}</a>{{if .User}}{{if .User.Admin}}<a href="/{{.Lang}}/settings/users" {{if eq .Path "/settings/users"}}class="on"{{end}}>{{t .Lang "settings.users"}}</a><a href="/{{.Lang}}/settings/mail" {{if eq .Path "/settings/mail"}}class="on"{{end}}>{{t .Lang "settings.mail"}}</a>{{end}}{{end}}</nav>{{end}}
+
+{{define "tzScript"}}<script nonce="{{.Nonce}}">try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;document.querySelectorAll('.tz').forEach(function(e){e.value=z})}catch(e){}</script>{{end}}
+
+{{define "projectHead"}}<a class="muted" href="/{{.Lang}}/projects">← {{t .Lang "nav.projects"}}</a>
+<h1>{{.Alias}}</h1>
+<p class="muted">{{t .Lang "detail.packages" .Packages}} · {{t .Lang "detail.last"}}: {{if .LastUpload.Valid}}{{date .Lang .LastUpload.Time}}{{else}}{{t .Lang "no_upload"}}{{end}}</p>
+{{if .OldRejected}}<div class="warn">{{t .Lang "detail.rejected" .OldRejected}}</div>{{end}}
+{{if and .Expired (ne .Tab "settings")}}<div class="warn">{{t .Lang "detail.expired"}} <a href="/{{.Lang}}/projects/{{.ID}}/settings#token">{{t .Lang "detail.token"}} →</a></div>{{end}}
+<nav class="tabs" aria-label="{{.Alias}}"><a href="/{{.Lang}}/projects/{{.ID}}" {{if eq .Tab "vulns"}}class="on" aria-current="page"{{end}}>{{t .Lang "detail.tab_vulns"}} <span class="muted">{{.Count}}</span></a><a href="/{{.Lang}}/projects/{{.ID}}/history" {{if eq .Tab "history"}}class="on" aria-current="page"{{end}}>{{t .Lang "hist.title"}}</a><a href="/{{.Lang}}/projects/{{.ID}}/settings" {{if eq .Tab "settings"}}class="on" aria-current="page"{{end}}>{{t .Lang "nav.settings"}}</a></nav>{{end}}
+
+{{define "history"}}<style>
+.hist section{margin:0 0 18px}.hist h3{font-size:14px;color:var(--sub);margin:0 0 6px;font-weight:600}
+.he{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0 10px 12px;border-left:3px solid var(--line);margin-left:2px}
+.he-found,.he-reopened{border-left-color:var(--red)}.he-resolved{border-left-color:#2da44e}.he-alert{border-left-color:#2f6fdb}.he-hold,.he-unhold,.he-hold_end{border-left-color:#d4a106}
+.ht{color:var(--sub);font-size:14px;padding-top:1px}.htl{font-weight:600}.hs{font-size:14px}
+.hr{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}.hr li{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;overflow-wrap:anywhere}
+.hm{font-weight:700;width:12px;display:inline-block;text-align:center}.hm.add{color:#2da44e}.hm.del{color:var(--red)}.hm.chg{color:#2f6fdb}
+</style>{{if .History}}<div class="hist">{{range .History}}<section><h3>{{.Label}}</h3>
+{{range .Entries}}<div class="he he-{{.Kind}}"><span class="ht mono">{{.Time}}</span><div><div class="htl">{{.Title}}</div>{{if .Sub}}<div class="muted hs">{{.Sub}}</div>{{end}}
+{{if .Rows}}<ul class="hr">{{range .Rows}}<li>{{if .Mark}}<span class="hm {{.MarkClass}}" aria-hidden="true">{{.Mark}}</span>{{end}}{{if .Chip}}<span class="chip {{.ChipClass}}">{{.Chip}}</span>{{end}}{{if .KEV}}<span class="chip c-kev">KEV</span>{{end}}<span class="mono">{{if .Eco}}<span class="eco">{{.Eco}}</span>{{end}}{{.Name}}</span><span class="muted">{{.Rest}}</span></li>{{end}}</ul>{{end}}
+{{if .More}}<div class="muted hs" style="margin-top:4px">{{.More}}</div>{{end}}</div></div>{{end}}</section>{{end}}</div>{{else}}<p class="note">{{t .Lang "hist.none"}}</p>{{end}}{{end}}
+
+{{define "pager"}}{{with .Pager}}{{if gt .Pages 1}}<nav class="pager" aria-label="{{t $.Lang "pager.label"}}">
+{{if gt .Page 1}}<a class="btn ghost small" href="?page={{add .Page -1}}#vulns">← {{t $.Lang "pager.prev"}}</a>{{end}}
+{{range .Nums}}{{if eq . 0}}<span class="muted">…</span>{{else if eq . $.Pager.Page}}<span class="btn small" aria-current="page">{{.}}</span>{{else}}<a class="btn ghost small" href="?page={{.}}#vulns">{{.}}</a>{{end}}{{end}}
+{{if lt .Page .Pages}}<a class="btn ghost small" href="?page={{add .Page 1}}#vulns">{{t $.Lang "pager.next"}} →</a>{{end}}
+</nav>{{end}}{{end}}{{end}}

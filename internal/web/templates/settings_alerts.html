@@ -1,0 +1,26 @@
+{{define "body"}}
+{{template "settingsTabs" .}}
+<p class="sub">{{t .Lang "alerts.sub"}}</p>
+{{if .Saved}}<p class="note">{{t .Lang "alerts.saved"}}</p>{{end}}
+<div class="scroll"><table>
+<thead><tr><th>{{t .Lang "alerts.what"}}</th><th>{{t .Lang "alerts.when"}}</th></tr></thead>
+<tbody>
+<tr><td><span class="chip c-crit">{{t .Lang "sev.critical"}}</span> <span class="chip c-kev">KEV</span> <span class="chip c-crit">{{t .Lang "sev.malicious"}}</span></td><td>{{if .RemindDays}}{{t .Lang "alerts.now_remind" .RemindDays}}{{else}}{{t .Lang "alerts.now"}}{{end}}</td></tr>
+<tr><td><span class="chip c-high">{{t .Lang "sev.high"}}</span> <span class="chip c-un">{{t .Lang "sev.unrated"}}</span></td><td>{{if and .RemindHigh .RemindDays}}{{t .Lang "alerts.now_remind" .RemindDays}}{{else}}{{t .Lang "alerts.now"}}{{end}}</td></tr>
+<tr><td><span class="chip c-low">{{t .Lang "sev.lower"}}</span></td><td>{{if .MailLower}}{{t .Lang "alerts.now"}}{{else}}{{t .Lang "alerts.lower"}}{{end}}</td></tr>
+<tr><td>{{t .Lang "alerts.fixed_h"}}</td><td>{{t .Lang "alerts.fixed"}}</td></tr>
+</tbody></table></div>
+
+<h2>{{t .Lang "alerts.change"}}</h2>
+<form method="post" action="/settings/alerts" class="card" style="display:flex;flex-direction:column;gap:18px;max-width:640px">
+<div class="field"><label for="remind_days">{{t .Lang "alerts.remind_days"}}</label>
+<select id="remind_days" name="remind_days" style="align-self:flex-start">{{range .DayOptions}}<option value="{{.}}" {{if eq . $.RemindDays}}selected{{end}}>{{if .}}{{t $.Lang "alerts.days" .}}{{else}}{{t $.Lang "alerts.off"}}{{end}}</option>{{end}}</select>
+<span class="muted">{{t .Lang "alerts.remind_days_d"}}</span></div>
+<label class="check"><input type="checkbox" name="remind_high" {{if .RemindHigh}}checked{{end}}><span><b>{{t .Lang "alerts.remind_high"}}</b><br><span class="muted">{{t .Lang "alerts.remind_high_d"}}</span></span></label>
+<label class="check"><input type="checkbox" name="mail_lower" {{if .MailLower}}checked{{end}}><span><b>{{t .Lang "alerts.mail_lower"}}</b><br><span class="muted">{{t .Lang "alerts.mail_lower_d"}}</span></span></label>
+<button class="btn" style="align-self:flex-start">{{t .Lang "alerts.save"}}</button>
+</form>
+
+<h2>{{t .Lang "alerts.where"}}</h2>
+<p class="note">{{t .Lang "alerts.where_d"}}</p>
+{{end}}

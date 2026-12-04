@@ -1,0 +1,32 @@
+{{define "body"}}
+{{template "projectHead" .}}
+<h2 id="people">{{t .Lang "detail.people"}}</h2>
+<div class="card">
+{{range .Channels}}{{if .Attached}}<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0">
+<span>{{.Address}} {{if .Unsub}}<span class="chip c-low">{{t $.Lang "detail.unsub"}}</span>{{else if not .Verified}}<span class="chip c-wait">{{t $.Lang "detail.pending"}}</span>{{end}}</span>
+<form method="post" action="/projects/{{$.ID}}/channels/{{.ID}}/detach"><button class="btn ghost small">{{t $.Lang "detail.detach"}}</button></form></div>{{end}}{{end}}
+{{$avail := false}}{{range .Channels}}{{if not .Attached}}{{$avail = true}}{{end}}{{end}}
+<form method="post" action="/projects/{{.ID}}/channels" class="row" style="margin-top:12px">
+{{if $avail}}<select name="channel" aria-label="{{t .Lang "detail.people"}}">{{range .Channels}}{{if not .Attached}}<option value="{{.ID}}">{{.Address}}</option>{{end}}{{end}}</select>
+<button class="btn ghost">{{t .Lang "detail.attach"}}</button>{{end}}
+<a href="/{{.Lang}}/settings/people">{{t .Lang "detail.add_new"}} →</a></form>
+</div>
+
+<h2 id="token">{{t .Lang "detail.token"}}</h2>
+<div class="card">
+{{if .Token}}
+{{if .Expired}}<div class="warn">{{t .Lang "detail.expired"}}</div>{{end}}
+<p class="mono">skat_••••••{{.Token.Last4}}</p>
+<p class="muted">{{t .Lang "detail.expires"}}: {{if .Token.Expires.Valid}}{{date .Lang .Token.Expires.Time}}{{else}}{{t .Lang "detail.never"}}{{end}} · {{t .Lang "detail.last_used"}}: {{if .Token.LastUsed.Valid}}{{date .Lang .Token.LastUsed.Time}} · {{.Token.Source}}{{else}}-{{end}}</p>
+{{else}}<p class="note">{{t .Lang "detail.no_token"}}</p>{{end}}
+<form method="post" action="/projects/{{.ID}}/token" class="row" style="align-items:flex-end">
+<div class="field"><label for="ttl">{{t .Lang "token.ttl"}}</label><select id="ttl" name="ttl"><option value="90">{{t .Lang "token.ttl90"}}</option><option value="180" selected>{{t .Lang "token.ttl180"}}</option><option value="365">{{t .Lang "token.ttl365"}}</option><option value="0">{{t .Lang "detail.never"}}</option></select></div>
+<button class="btn">{{t .Lang "detail.reissue"}}</button></form>
+{{if .Token}}<form method="post" action="/projects/{{.ID}}/token/revoke" style="margin-top:8px"><button class="btn ghost">{{t .Lang "detail.revoke"}}</button></form>{{end}}
+</div>
+
+<h2 id="delete">{{t .Lang "detail.delete"}}</h2>
+{{if .Mismatch}}<div class="warn">{{t .Lang "detail.delete_mismatch"}}</div>{{end}}
+<form method="post" action="/projects/{{.ID}}/delete" class="card row"><span class="muted">{{t .Lang "detail.delete_d"}}</span>
+<input type="text" name="confirm" placeholder="{{.Alias}}" required><button class="btn danger">{{t .Lang "detail.delete"}}</button></form>
+{{end}}

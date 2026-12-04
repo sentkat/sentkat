@@ -1,0 +1,15 @@
+{{define "body"}}
+{{template "settingsTabs" .}}
+<p class="sub">{{t .Lang "channels.sub"}}</p>
+{{if eq .Added "sent"}}<p class="note">{{t .Lang "channels.sent"}}</p>{{else if eq .Added "attached"}}<p class="note">{{t .Lang "channels.attached"}}</p>{{else if eq .Added "full"}}<p class="warn">{{t .Lang "channels.full"}}</p>{{else if eq .Added "bad"}}<p class="warn">{{t .Lang "channels.bad"}}</p>{{end}}
+<form method="post" action="/channels" class="card row" style="align-items:flex-end">
+<div class="field" style="flex:1 1 260px"><label for="email">{{t .Lang "channels.email"}}</label><input id="email" type="email" name="email" required placeholder="name@company.com"></div>
+<div class="field"><label for="project">{{t .Lang "channels.project"}}</label><select id="project" name="project">{{range .Projects}}<option value="{{.ID}}">{{.Alias}}</option>{{end}}</select></div>
+<button class="btn">{{t .Lang "channels.add"}}</button>
+</form>
+<div class="scroll" style="margin-top:24px"><table>
+<thead><tr><th>{{t .Lang "channels.email"}}</th><th></th><th>{{t .Lang "nav.projects"}}</th></tr></thead>
+<tbody>{{range .Channels}}<tr><td class="mono">{{.Address}}</td>
+<td>{{if .Unsub}}<span class="chip c-low">{{t $.Lang "detail.unsub"}}</span>{{else if .Verified}}<span class="chip c-ok">{{t $.Lang "channels.ok"}}</span>{{else}}<span class="chip c-wait">{{t $.Lang "detail.pending"}}</span>{{end}}</td>
+<td class="muted">{{range $i, $p := .Projects}}{{if $i}}, {{end}}{{$p}}{{end}}</td></tr>{{end}}</tbody></table></div>
+{{end}}

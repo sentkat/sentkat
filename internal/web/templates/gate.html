@@ -1,0 +1,8 @@
+{{define "body"}}
+<p class="muted">{{t .Lang "gate.kicker"}}</p>
+<h1>{{t .Lang "gate.title"}}</h1>
+<p class="sub">{{t .Lang "gate.sub"}}</p>
+<div class="card" style="max-width:640px"><p>{{t .Lang "gate.how"}}</p>
+<a class="btn" href="/{{.Lang}}/login?next={{.Next}}">{{t .Lang "gate.go"}}</a></div>
+<p class="note" style="max-width:640px">{{t .Lang "gate.not"}}</p>
+{{end}}

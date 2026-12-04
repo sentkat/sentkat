@@ -1,0 +1,18 @@
+{{define "body"}}
+{{template "projectHead" .}}
+<div id="vulns">{{if gt .Pager.Pages 1}}<p class="muted">{{t .Lang "pager.range" .Pager.Total (add .Pager.From 1) .Pager.To}}</p>{{end}}</div>
+{{if not .Groups}}<p class="note">{{t .Lang "detail.none"}}</p>{{end}}
+{{range .Groups}}
+<a class="vuln lib {{if .Urgent}}crit{{else if eq .Severity "high"}}high{{end}}" href="/{{$.Lang}}/projects/{{$.ID}}/lib?eco={{.Eco | urlquery}}&name={{.Package | urlquery}}&ver={{.Version | urlquery}}">
+<div class="row" style="gap:6px">
+{{if .Open}}{{if .Malicious}}<span class="chip c-crit">{{t $.Lang "sev.malicious"}}</span>{{else if .Urgent}}<span class="chip c-crit">{{t $.Lang "sev.critical"}}</span>{{else if eq .Severity "high"}}<span class="chip c-high">{{t $.Lang "sev.high"}}</span>{{else if eq .Severity "unknown"}}<span class="chip c-un">{{t $.Lang "sev.unrated"}}</span>{{else}}<span class="chip c-low">{{t $.Lang "sev.lower"}}</span>{{end}}{{if .KEV}}<span class="chip c-kev">KEV</span>{{end}}{{end}}
+{{if .Held}}<span class="chip c-low">{{t $.Lang "sev.held"}}</span>{{end}}
+</div>
+<div class="mono" style="font-weight:600;margin-top:6px"><span class="eco">{{.Eco}}</span>{{.Package}}</div>
+{{if .Open}}<div>{{t $.Lang "detail.now"}} {{.Version}} → {{if .Fix}}{{t $.Lang "detail.upgrade"}} <b>{{.Fix}}</b>{{if .NoFix}} <span class="muted">· {{t $.Lang "detail.nofix_part"}}</span>{{end}}{{else}}<b style="color:var(--red)">{{t $.Lang "detail.nofix"}}</b>{{end}}</div>{{else}}<div class="muted">{{.Version}}</div>{{end}}
+<div class="muted more">{{t $.Lang "detail.more"}} →</div>
+</a>
+{{end}}
+
+{{template "pager" .}}
+{{end}}

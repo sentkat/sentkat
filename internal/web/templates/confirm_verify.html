@@ -1,0 +1,5 @@
+{{define "body"}}
+<h1>{{t .Lang "verify.title"}}</h1>
+<p class="sub">{{t .Lang "verify.sub" .Email}} {{t .Lang "verify.body" .Projects}}</p>
+<form method="post" action="/c/{{.Token}}"><button class="btn">{{t .Lang "verify.go"}}</button></form>
+{{end}}

@@ -1,0 +1,16 @@
+{{define "body"}}
+<h1>{{t .Lang "login.title"}}</h1>
+<p class="sub">{{t .Lang "login.sub"}}</p>
+<form method="post" action="/{{.Lang}}/login" class="card" style="max-width:520px;display:flex;flex-direction:column;gap:12px">
+<label for="username">{{t .Lang "login.username"}}</label>
+<input id="username" name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" value="{{.Username}}">
+<label for="password">{{t .Lang "login.password"}}</label>
+<input id="password" name="password" type="password" required autocomplete="current-password">
+<input type="hidden" name="next" value="{{.Next}}">
+<input type="hidden" name="tz" class="tz">
+{{if .Error}}<div class="warn">{{t .Lang .Error}}</div>{{end}}
+<button class="btn">{{t .Lang "login.go"}}</button>
+<p class="muted" style="margin:0">{{t .Lang "login.forgot"}}</p>
+</form>
+{{template "tzScript" .}}
+{{end}}

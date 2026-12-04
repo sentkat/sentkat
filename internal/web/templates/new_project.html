@@ -1,0 +1,11 @@
+{{define "body"}}
+<h1>{{t .Lang "new.title"}}</h1>
+<p class="sub">{{t .Lang "new.sub"}}</p>
+<form method="post" action="/projects" class="card" style="max-width:640px;display:flex;flex-direction:column;gap:10px">
+<label for="alias"><b>{{t .Lang "new.alias"}}</b></label>
+<p class="muted" style="margin:0">{{t .Lang "new.alias_d"}}</p>
+<input id="alias" name="alias" type="text" maxlength="60" required value="{{.Alias}}">
+{{if .Error}}<div class="warn">{{t .Lang .Error}}</div>{{end}}
+<button class="btn" style="align-self:flex-start">{{t .Lang "new.create"}}</button>
+</form>
+{{end}}
