@@ -1,13 +1,49 @@
-# Sentkat
+<p align="center">
+  <img src="docs/logo.svg" width="96" height="96" alt="Sentkat">
+</p>
 
-[English](README.md) · **한국어**
+<h1 align="center">Sentkat</h1>
 
-무료 라이브러리 취약점 알림 툴. 보초 서는 미어캣처럼, 쓰는 라이브러리를 지켜보다 위험하면 알림을 보냅니다.
+<p align="center">
+  <b>무료 라이브러리 취약점 알림 툴</b><br>
+  보초 서는 미어캣처럼, 쓰는 라이브러리를 지켜보다 위험하면 알림을 보냅니다.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" alt="Go 1.27">
+  <img src="https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16+">
+  <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white" alt="Docker">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>한국어</b>
+</p>
 
 CI가 올린 라이브러리 목록(생태계·이름·버전)을 15분마다 OSV·CISA KEV와 대조하고, 고쳐야 할 것만 참여 인원에게 메일로 알립니다.
 소스 코드와 저장소 주소는 보내지도 받지도 않습니다.
 
 이 저장소는 **직접 설치해 쓰는 판**입니다. 내 서버나 내 컴퓨터에 띄우고, 계정은 아이디·비밀번호로 만듭니다.
+
+## 특징
+
+- 🔔 **고쳐야 할 것만.** 처음 올린 목록은 알려진 취약점 전부와 대조하고, 그다음부터는 새로 나온 것만 알립니다.
+- 🚨 **실제 공격 중인 것부터.** CISA KEV 목록에 있는 취약점은 따로 표시하고, 패키지마다 고친 버전을 보여 줍니다.
+- 🔒 **소스 코드는 CI 밖으로 나가지 않습니다.** 생태계·이름·버전만 보냅니다.
+- 📦 **npm, PyPI, Go, Maven.** 작은 업로드 도구 하나로 어느 CI에서나(GitHub Actions, GitLab CI 등) 씁니다.
+- 🪶 **가볍게 돌아갑니다.** Go 실행 파일 하나와 PostgreSQL. 화면에 프레임워크·빌드 단계·npm이 없습니다.
+
+## 화면
+
+<p align="center">
+  <img src="docs/ko-project.png" width="720" alt="프로젝트 화면: 취약점이 있는 패키지를 위험도 순으로, 고친 버전과 함께 보여 줌">
+</p>
+<p align="center"><sub>프로젝트 화면: 위험도 순으로 본 패키지와 고친 버전</sub></p>
+
+<p align="center">
+  <img src="docs/ko-mail.png" width="560" alt="알림 메일: 위험도별 개수와 가장 급한 패키지">
+</p>
+<p align="center"><sub>첫 대조 뒤 받는 알림 메일</sub></p>
 
 ## 기술 스택
 

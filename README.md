@@ -1,13 +1,49 @@
-# Sentkat
+<p align="center">
+  <img src="docs/logo.svg" width="96" height="96" alt="Sentkat">
+</p>
 
-**English** · [한국어](README.ko.md)
+<h1 align="center">Sentkat</h1>
 
-Free vulnerability alerts for the open-source libraries you use. Like a meerkat on sentry duty, it keeps watch over your libraries and calls out when something is dangerous.
+<p align="center">
+  <b>Free vulnerability alerts for the open-source libraries you use.</b><br>
+  Like a meerkat on sentry duty, it keeps watch over your libraries and calls out when something is dangerous.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" alt="Go 1.27">
+  <img src="https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16+">
+  <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white" alt="Docker">
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.ko.md">한국어</a>
+</p>
 
 Your CI uploads a list of libraries (ecosystem, name, version). Sentkat checks it against OSV and CISA KEV every 15 minutes and emails the people on the project only about what needs fixing.
 No source code or repository URL is ever sent or received.
 
 This repository is the **self-hosted edition**. Run it on your own server or computer; accounts use a username and password.
+
+## Highlights
+
+- 🔔 **Only what needs fixing.** The first upload is checked against every known vulnerability; after that you hear only about new ones.
+- 🚨 **Actively exploited first.** Vulnerabilities on the CISA KEV list are marked, and each package shows the version that fixes it.
+- 🔒 **No source code leaves CI.** Only ecosystem, name and version are sent.
+- 📦 **npm, PyPI, Go, Maven.** One small uploader for any CI (GitHub Actions, GitLab CI, …).
+- 🪶 **Light to run.** One Go binary and PostgreSQL. No framework, build step or npm for the web UI.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/en-project.png" width="720" alt="Project page: packages with known vulnerabilities, sorted by severity, with the fixed version">
+</p>
+<p align="center"><sub>Project page: affected packages by severity, with the version that fixes them</sub></p>
+
+<p align="center">
+  <img src="docs/en-mail.png" width="560" alt="Alert email: counts by severity and the most urgent packages">
+</p>
+<p align="center"><sub>Alert email after the first check</sub></p>
 
 ## Tech stack
 
